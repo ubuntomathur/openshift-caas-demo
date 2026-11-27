@@ -22,6 +22,19 @@ Developer ──push──▶ Git (this repo)
         NetworkPolicy restricting ingress
 ```
 
+## How it works — step by step
+
+```mermaid
+flowchart LR
+    A["1 · Push to Git"] --> B["2 · Tekton builds image"]
+    B --> C["3 · ArgoCD syncs cluster"]
+    C --> D["4 · OpenShift runs app"]
+    D --> E["5 · ODF stores data"]
+    E --> F["User opens the app"]
+```
+
+Full graphical walkthrough with explanations: **[docs/how-it-works.md](docs/how-it-works.md)**
+
 ## Repository layout
 
 | Path | What it is |
@@ -31,6 +44,7 @@ Developer ──push──▶ Git (this repo)
 | `tekton/pipeline.yaml` | Tekton Pipeline — git-clone → buildah image build → rollout restart |
 | `storage/odf-pvc-check.yaml` | Smoke-test PVC to verify ODF/Ceph storage classes |
 | `scripts/deploy.sh` | One-shot manual deploy with `oc` + `helm` |
+| `docs/how-it-works.md` | Step-by-step graphical walkthrough of the whole flow |
 
 ## Quick start
 
