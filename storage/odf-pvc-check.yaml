@@ -1,0 +1,15 @@
+# Verify OpenShift Data Foundation (ODF) storage classes on the cluster:
+#   oc get storageclass | grep -E 'ocs|ceph'
+# Expected: ocs-storagecluster-ceph-rbd (block) and ocs-storagecluster-cephfs (file)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: odf-smoke-test
+  namespace: caas-demo
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: ocs-storagecluster-ceph-rbd

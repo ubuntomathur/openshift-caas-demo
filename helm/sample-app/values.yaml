@@ -1,0 +1,21 @@
+replicaCount: 2
+image:
+  repository: quay.io/openshift-examples/hello-openshift
+  tag: "latest"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8080
+route:
+  enabled: true
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: ocs-storagecluster-ceph-rbd

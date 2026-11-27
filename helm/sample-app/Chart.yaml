@@ -1,0 +1,6 @@
+apiVersion: v2
+name: sample-app
+description: Sample cloud-native network function (CNF-style) workload for OpenShift CaaS demo
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
