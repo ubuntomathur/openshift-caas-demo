@@ -27,8 +27,16 @@ jobs:
           helm install sample-app helm/sample-app
           --set route.enabled=false
           --set persistence.enabled=false
-          --wait --timeout 3m
-      - name: Step 5 - Saboot dikhao (pods aur service)
+      - name: Step 5 - Pods ke Ready hone ka intezaar karo (6 minute tak)
+        run: kubectl rollout status deployment/sample-app --timeout=360s
+      - name: Step 6 - Saboot dikhao (pods aur service)
         run: |
           kubectl get pods
           kubectl get svc
+      - name: Step 7 - Agar fail ho to wajah dikhao (debug)
+        if: failure()
+        run: |
+          kubectl get pods -A
+          kubectl describe deployment sample-app
+          kubectl describe pods -l app=sample-app
+          kubectl get events --sort-by=.lastTimestamp | tail -20
