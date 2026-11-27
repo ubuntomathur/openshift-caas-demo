@@ -1,0 +1,34 @@
+name: Kubernetes Test (kind)
+
+on:
+  push:
+    paths:
+      - "helm/**"
+      - ".github/workflows/k8s-test.yml"
+  pull_request:
+    paths:
+      - "helm/**"
+
+jobs:
+  kind-test:
+    name: kind cluster par Helm chart test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step 1 - Code checkout karo
+        uses: actions/checkout@v4
+      - name: Step 2 - Helm chart ki jaanch (lint)
+        run: helm lint helm/sample-app
+      - name: Step 3 - kind se chhota Kubernetes cluster banao
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: test-cluster
+      - name: Step 4 - App ko cluster mein lagao (Helm install)
+        run: >
+          helm install sample-app helm/sample-app
+          --set route.enabled=false
+          --set persistence.enabled=false
+          --wait --timeout 3m
+      - name: Step 5 - Saboot dikhao (pods aur service)
+        run: |
+          kubectl get pods
+          kubectl get svc
