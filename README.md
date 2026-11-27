@@ -2,7 +2,7 @@
 
 A hands-on demo of a **Container-as-a-Service (CaaS)** workload on **Red Hat OpenShift**, built the way production telco-cloud platforms are run: a CNF-style sample application packaged with **Helm**, delivered continuously with **ArgoCD GitOps**, built by a **Tekton** pipeline, and persisted on **OpenShift Data Foundation (ODF / Ceph)** storage.
 
-> Built and maintained by **Vikas Mathur** — Cloud-Native Architect (GCP | GitOps | OpenShift | Kubernetes | Telco Cloud), Capgemini Engineering. This is a personal demo project: it contains no employer or client data.
+> **Sample project** built by **Vikas Mathur** — Cloud-Native Architect (GCP | GitOps | OpenShift | Kubernetes | Telco Cloud). The scenario uses **XYZ Company**, a completely fictional telecom operator invented for this demo. All code was written from scratch for learning and portfolio purposes — it contains no real employer's or client's files, data, names or configurations.
 
 ## Architecture
 
@@ -76,6 +76,11 @@ tkn pipeline start sample-app-pipeline \
 - **GitOps first** — the cluster state is reconciled from Git by ArgoCD (`prune` + `selfHeal` on); manual changes are reverted automatically.
 - **Everything as code** — chart values, pipeline and storage checks are all declarative YAML, reviewable in pull requests.
 
-## Related experience
+## The scenario
 
-This demo mirrors production work: OpenShift CaaS platform design (HLD) for a European tier-1 operator's container platform, 5G Core CNF deployments on OpenShift, and multi-cluster lifecycle management with GitOps.
+**XYZ Company** (fictional) is a telecom operator that wants to run its
+network-function workloads on a shared OpenShift CaaS platform instead of
+per-team servers. This demo shows how XYZ's platform team would do it:
+standard Helm packaging for every workload, GitOps delivery with ArgoCD,
+Tekton pipelines for image builds, and ODF (Ceph) storage for stateful
+apps — the standard building blocks of any production OpenShift platform.
