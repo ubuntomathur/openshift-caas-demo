@@ -27,6 +27,9 @@ jobs:
           helm install sample-app helm/sample-app
           --set route.enabled=false
           --set persistence.enabled=false
+          --set image.repository=nginx
+          --set image.tag=stable-alpine
+          --set service.port=80
       - name: Step 5 - Pods ke Ready hone ka intezaar karo (6 minute tak)
         run: kubectl rollout status deployment/sample-app --timeout=360s
       - name: Step 6 - Saboot dikhao (pods aur service)
