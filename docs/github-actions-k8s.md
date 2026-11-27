@@ -25,6 +25,16 @@ Yeh chart OpenShift ke liye hai, isliye test mein 2 cheezein band ki jati hain:
 
 Baaki sab — Deployment, Service, NetworkPolicy — bilkul asli jaise chalta hai.
 
+## Ek asli seekh: image badli gayi hai (Run 1–2 fail hue the)
+
+Pehli do runs isliye fail hue ki pods `ErrImagePull` mein atke rahe —
+chart ki asal image `quay.io/openshift-examples/hello-openshift` ab
+**public nahi rahi**, quay.io `401 Unauthorized` deta hai. Isliye test
+mein sirf Actions ke andar image badal kar `nginx` (port 80) use hoti
+hai. Chart ki asal setting waisi ki waisi hai. Fail ki wajah pakadne
+ke liye workflow mein ek **debug step** hai — fail hote hi woh pods ki
+haalat aur events dikha deta hai.
+
 ## Result kahan dekhe?
 
 Repo ke **Actions** tab → **Kubernetes Test (kind)** run kholo:
