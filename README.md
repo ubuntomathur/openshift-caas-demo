@@ -45,6 +45,7 @@ Full graphical walkthrough with explanations: **[docs/how-it-works.md](docs/how-
 | `storage/odf-pvc-check.yaml` | Smoke-test PVC to verify ODF/Ceph storage classes |
 | `scripts/deploy.sh` | One-shot manual deploy with `oc` + `helm` |
 | `docs/how-it-works.md` | Step-by-step graphical walkthrough of the whole flow |
+| `docs/yaml-guide.md` | What every YAML file in the project does, in simple words |
 
 ## Quick start
 
